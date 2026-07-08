@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>East Coast Dental Clinic Dashboard</title>
+    <meta name="description" content="Manage appointments, view emergency hours, pricing, insurance details, and contact our voice assistant at East Coast Dental Clinic.">
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Vapi Web SDK script via CDN -->
+    <!-- Standalone UMD Bundle for file:// compatibility -->
+    <script src="https://cdn.jsdelivr.net/gh/balacodeio/Vapi-Web-UMD@latest/dist/latest/vapi-web-bundle.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Left Side: Fixed Voice Assistant Panel -->
+        <aside class="voice-panel">
+            <div class="brand-section">
+                <div class="logo-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"/><path d="M12 6V12L16 14"/></svg>
+                </div>
+                <h2>East Coast Dental</h2>
+            </div>
+            
+            <div class="assistant-card">
+                <div class="avatar-container">
+                    <div class="avatar-ring" id="avatar-ring"></div>
+                    <div class="avatar">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                    </div>
+                </div>
+                <h3>Dental Assistant</h3>
+                <p class="assistant-subtitle">Speak with our AI agent to schedule, change appointments or ask questions.</p>
+                
+                <div class="status-container">
+                    <span class="status-dot" id="status-dot"></span>
+                    <span id="call-status">Ready to assist you</span>
+                </div>
+
+                <div class="actions-container">
+                    <button id="call-btn" class="btn btn-call">
+                        <span class="btn-icon">📞</span> Call Assistant
+                    </button>
+                    <button id="hangup-btn" class="btn btn-hangup hidden">
+                        <span class="btn-icon">❌</span> End Call
+                    </button>
+                </div>
+            </div>
+            
+            <div class="panel-footer">
+                <p>Protected by secure voice encryption.</p>
+            </div>
+        </aside>
+
+        <!-- Right Side: Clinic Dashboard Grid -->
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-info">
+                    <h1>East Coast Dental Dashboard</h1>
+                    <p class="contact-bar">
+                        <span class="info-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                            123 Dental Avenue, Suite 100, Healthville, ST 12345
+                        </span>
+                        <span class="separator">|</span>
+                        <span class="info-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            Phone: (555) 123-TOOTH
+                        </span>
+                    </p>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                <!-- Card 1: Emergency & Hours -->
+                <section class="card card-emergency">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+                        </div>
+                        <h2>Emergency & Hours</h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="emergency-badge">
+                            <span class="badge-title">24/7 EMERGENCY LINE</span>
+                            <span class="badge-value">(555) 911-DENT</span>
+                        </div>
+                        <div class="hours-list">
+                            <div class="hours-row">
+                                <span class="day">Monday - Friday</span>
+                                <span class="time">8:00 AM - 6:00 PM</span>
+                            </div>
+                            <div class="hours-row">
+                                <span class="day">Saturday</span>
+                                <span class="time">9:00 AM - 2:00 PM</span>
+                            </div>
+                            <div class="hours-row closed">
+                                <span class="day">Sunday</span>
+                                <span class="time">Closed</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Card 2: Pricing & Services -->
+                <section class="card card-pricing">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </div>
+                        <h2>Pricing & Services</h2>
+                    </div>
+                    <div class="card-content">
+                        <ul class="pricing-list">
+                            <li>
+                                <span class="service">Cleaning & Checkup</span>
+                                <span class="price">$150 - $200</span>
+                            </li>
+                            <li>
+                                <span class="service">X-rays</span>
+                                <span class="price">$50 - $150</span>
+                            </li>
+                            <li>
+                                <span class="service">Fillings</span>
+                                <span class="price">$150 - $400</span>
+                            </li>
+                            <li>
+                                <span class="service">Extraction</span>
+                                <span class="price">$150 - $400</span>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Card 3: Insurance & Payment Options -->
+                <section class="card card-insurance">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+                        </div>
+                        <h2>Insurance & Payment</h2>
+                    </div>
+                    <div class="card-content">
+                        <h3>Accepted Providers</h3>
+                        <div class="insurance-grid">
+                            <span class="ins-badge">Delta</span>
+                            <span class="ins-badge">Cigna</span>
+                            <span class="ins-badge">MetLife</span>
+                            <span class="ins-badge">Aetna</span>
+                            <span class="ins-badge">BCBS</span>
+                            <span class="ins-badge">United</span>
+                            <span class="ins-badge">Guardian</span>
+                            <span class="ins-badge">Humana</span>
+                        </div>
+                        <div class="no-insurance-box">
+                            <h4>No Insurance?</h4>
+                            <p>Receive a <strong>10% cash discount</strong> or ask about our flexible <strong>CareCredit</strong> financing plans.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>

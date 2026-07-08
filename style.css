@@ -1,0 +1,545 @@
+/* Modern, Clean Healthcare Aesthetics CSS */
+
+:root {
+    --bg-primary: #f0f6fb;
+    --bg-surface: #ffffff;
+    --bg-surface-translucent: rgba(255, 255, 255, 0.85);
+    
+    --primary: #1070e0;
+    --primary-hover: #0d5cb8;
+    --primary-light: #e6f0fa;
+    
+    --accent-red: #d93838;
+    --accent-red-hover: #b82d2d;
+    --accent-red-light: #fdeaea;
+    
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --text-light: #94a3b8;
+    
+    --border-color: #e2e8f0;
+    --border-accent: rgba(16, 112, 224, 0.15);
+    
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.02);
+    --shadow-md: 0 10px 25px -5px rgba(16, 112, 224, 0.08), 0 8px 16px -6px rgba(16, 112, 224, 0.04);
+    --shadow-lg: 0 20px 40px -10px rgba(15, 23, 42, 0.12);
+    
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    
+    --font-sans: 'Plus Jakarta Sans', 'Outfit', system-ui, -apple-system, sans-serif;
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    overflow-x: hidden;
+}
+
+/* Container & Layout */
+.app-container {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* Left Sidebar (Voice Panel) */
+.voice-panel {
+    width: 380px;
+    background: var(--bg-surface-translucent);
+    backdrop-filter: blur(16px);
+    border-right: 1px solid var(--border-color);
+    padding: 40px 32px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100vh;
+    left: 0;
+    top: 0;
+    z-index: 10;
+}
+
+.brand-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 48px;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--primary);
+    color: #fff;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+}
+
+.brand-section h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+}
+
+/* Assistant UI Card */
+.assistant-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.avatar-container {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    margin-bottom: 24px;
+}
+
+.avatar-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 2px dashed var(--primary);
+    border-radius: 50%;
+    animation: rotate 15s linear infinite;
+    opacity: 0.4;
+}
+
+.avatar {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    left: 10px;
+    top: 10px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    transition: var(--transition-smooth);
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Animated Ringing/Speaking State for Voice */
+.assistant-card.active .avatar-ring {
+    border-style: solid;
+    border-color: var(--accent-red);
+    animation: pulse 1.5s ease-out infinite;
+    opacity: 1;
+}
+
+.assistant-card.active .avatar {
+    background: var(--accent-red-light);
+    color: var(--accent-red);
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(217, 56, 56, 0.4);
+    }
+    70% {
+        transform: scale(1.08);
+        box-shadow: 0 0 0 15px rgba(217, 56, 56, 0);
+    }
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(217, 56, 56, 0);
+    }
+}
+
+.assistant-card h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.assistant-subtitle {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+/* Status Indicator */
+.status-container {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-primary);
+    padding: 8px 16px;
+    border-radius: 100px;
+    margin-bottom: 32px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary);
+    display: inline-block;
+}
+
+.assistant-card.active .status-dot {
+    background: var(--accent-red);
+    animation: flash 1s infinite alternate;
+}
+
+@keyframes flash {
+    0% { opacity: 0.4; }
+    100% { opacity: 1; }
+}
+
+.actions-container {
+    width: 100%;
+}
+
+.btn {
+    width: 100%;
+    padding: 16px 24px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: var(--transition-smooth);
+}
+
+.btn-call {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(16, 112, 224, 0.2);
+}
+
+.btn-call:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.btn-hangup {
+    background: var(--accent-red);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(217, 56, 56, 0.2);
+}
+
+.btn-hangup:hover {
+    background: var(--accent-red-hover);
+    transform: translateY(-2px);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.panel-footer {
+    margin-top: 32px;
+    text-align: center;
+}
+
+.panel-footer p {
+    font-size: 0.75rem;
+    color: var(--text-light);
+}
+
+/* Right Main Dashboard Area */
+.dashboard-main {
+    margin-left: 380px;
+    padding: 56px 64px;
+    flex-grow: 1;
+    max-width: 1200px;
+}
+
+.dashboard-header {
+    margin-bottom: 48px;
+}
+
+.dashboard-header h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.25rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+}
+
+.contact-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.info-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.info-item .icon {
+    width: 18px;
+    height: 18px;
+    color: var(--primary);
+}
+
+.separator {
+    color: var(--border-color);
+}
+
+/* Dashboard Grid Layout */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 32px;
+}
+
+/* Cards Design */
+.card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 32px;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-accent);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+}
+
+.card-header h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.card-content {
+    flex-grow: 1;
+}
+
+/* Emergency Card Specifics */
+.emergency-badge {
+    background: #fff5f5;
+    border: 1px solid rgba(217, 56, 56, 0.15);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.badge-title {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--accent-red);
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+}
+
+.badge-value {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--accent-red);
+}
+
+.hours-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.hours-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+}
+
+.hours-row .day {
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.hours-row .time {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.hours-row.closed .time {
+    color: var(--accent-red);
+}
+
+/* Pricing Card Specifics */
+.pricing-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.pricing-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.pricing-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.pricing-list .service {
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.pricing-list .price {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 1.05rem;
+}
+
+/* Insurance Card Specifics */
+.card-insurance h3 {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.insurance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(75px, 1fr));
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.ins-badge {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+}
+
+.no-insurance-box {
+    background: var(--primary-light);
+    border: 1px solid var(--border-accent);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+}
+
+.no-insurance-box h4 {
+    font-size: 0.9rem;
+    color: var(--primary);
+    margin-bottom: 4px;
+    font-weight: 700;
+}
+
+.no-insurance-box p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+    .voice-panel {
+        width: 320px;
+        padding: 32px 20px;
+    }
+    .dashboard-main {
+        margin-left: 320px;
+        padding: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+    .voice-panel {
+        position: relative;
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: 32px 24px;
+    }
+    .dashboard-main {
+        margin-left: 0;
+        padding: 32px 24px;
+    }
+    .assistant-card {
+        padding: 24px;
+    }
+}
